@@ -10,24 +10,17 @@ export function hexToRgb(hex) {
 }
 
 export function rgbToCmyk(r, g, b) {
-	let computedC = 0,
-		computedM = 0,
-		computedY = 0,
-		computedK = 0;
+	if (!r && !g && !b) return { c: 0, m: 0, y: 0, k: 100 };
 
-	if (!r && !g && !b) {
-		return { c: 0, m: 0, y: 0, k: 100 };
-	}
-
-	computedC = 1 - r / 255;
-	computedM = 1 - g / 255;
-	computedY = 1 - b / 255;
+	let computedC = 1 - r / 255;
+	let computedM = 1 - g / 255;
+	let computedY = 1 - b / 255;
 
 	const minCMY = Math.min(computedC, Math.min(computedM, computedY));
 	computedC = Math.round(((computedC - minCMY) / (1 - minCMY)) * 100);
 	computedM = Math.round(((computedM - minCMY) / (1 - minCMY)) * 100);
 	computedY = Math.round(((computedY - minCMY) / (1 - minCMY)) * 100);
-	computedK = Math.round(minCMY * 100);
+	const computedK = Math.round(minCMY * 100);
 
 	return { c: computedC, m: computedM, y: computedY, k: computedK };
 }

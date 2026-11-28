@@ -128,8 +128,6 @@ export default class Seamcarver {
 			energy_cell.vminsum = energy_cell.energy;
 			energy_cell.minx = x;
 		} else {
-			let cursum = 0;
-
 			// below left
 			if (x - 1 >= 0) {
 				energy_cell.vminsum = this.minsumMatrix[x - 1][y + 1] + energy_cell.energy;
@@ -138,7 +136,7 @@ export default class Seamcarver {
 
 			// below
 			if (x < this.width) {
-				cursum = this.minsumMatrix[x][y + 1] + energy_cell.energy;
+				const cursum = this.minsumMatrix[x][y + 1] + energy_cell.energy;
 				if (cursum < energy_cell.vminsum) {
 					energy_cell.vminsum = cursum;
 					energy_cell.minx = x;
@@ -147,7 +145,7 @@ export default class Seamcarver {
 
 			// below right
 			if (x + 1 < this.width) {
-				cursum = this.minsumMatrix[x + 1][y + 1] + energy_cell.energy;
+				const cursum = this.minsumMatrix[x + 1][y + 1] + energy_cell.energy;
 				if (cursum < energy_cell.vminsum) {
 					energy_cell.vminsum = cursum;
 					energy_cell.minx = x + 1;

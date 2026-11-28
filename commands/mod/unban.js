@@ -34,6 +34,7 @@ async function run(interaction) {
 	try {
 		await interaction.guild.members.unban(user);
 		return respondSuccess(interaction, [new EmbedBuilder().setDescription(`\`${user.tag}\` **был разбанен!**`)]);
+		// eslint-disable-next-line no-unused-vars
 	} catch (error) {
 		return respondError(interaction, 'Не удалось разбанить!');
 	}

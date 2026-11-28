@@ -48,7 +48,7 @@ function run(interaction) {
 			.setColor(colors.information)
 			.setTitle(':paperclip: Список документов:')
 			.setDescription(
-				Object.keys(docs).reduce((pr, cr, ind) => (pr += `\`\`${ind + 1}.:\`\` ${cr}\n${docs[cr].description}\n\n`), '')
+				Object.keys(docs).reduce((pr, cr, ind) => `${pr}\`\`${ind + 1}.:\`\` ${cr}\n${docs[cr].description}\n\n`, '')
 			);
 
 		return respondSuccess(interaction, [embed], true);

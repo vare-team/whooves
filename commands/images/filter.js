@@ -85,6 +85,7 @@ async function run(interaction) {
 		case 'glitch':
 			try {
 				await glitch(ctx, canvas.toDataURL('image/jpeg'));
+				// eslint-disable-next-line no-unused-vars
 			} catch (e) {
 				return respondError(
 					interaction,
